@@ -99,16 +99,10 @@ pnpm dev:server   # server em primeiro plano
 
 ## 5. Migrations e dados iniciais
 
-Com a stack em execução, aplique todas as migrations do Alembic dentro do container do backend:
+Com a stack em execução, aplique todas as migrations do Alembic dentro da pasta do backend:
 
 ```powershell
-docker compose exec server alembic upgrade head
-```
-
-As migrations versionadas estão em `apps/server/alembic/versions/`. Para conferir a revisão atual:
-
-```powershell
-docker compose exec server alembic current
+pnpm db:migration:apply
 ```
 
 O seed sincroniza usuários do Auth com as tabelas da aplicação e cria/atualiza estas contas de desenvolvimento:
@@ -119,10 +113,10 @@ O seed sincroniza usuários do Auth com as tabelas da aplicação e cria/atualiz
 | client | `pedro@gmail.com` | `123456789` |
 | client | `maria@gmail.com` | `123456789` |
 
-Execute-o somente em ambiente local:
+Execute-o somente dentro da pasta do backend:
 
 ```powershell
-docker compose exec server python -m src.seeds.run
+pnpm db:seed
 ```
 
 O seed exige `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`; no Compose local o backend usa o gateway interno. Não reutilize essas credenciais nem essa senha em ambiente compartilhado.
